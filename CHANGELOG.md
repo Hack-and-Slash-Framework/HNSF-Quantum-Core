@@ -1,3 +1,10 @@
+## [4.1.1](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.0...v4.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* Fix combo consideration calculate not being virtual ([20ef113](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/commit/20ef113cbc80084e3c64a4baa61904fe85bcc6e2))
+
 # [4.1.0](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.0.1...v4.1.0) (2026-11-23)
 
 
