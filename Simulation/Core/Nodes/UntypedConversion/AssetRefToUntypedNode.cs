@@ -13,11 +13,6 @@ namespace HnSF.Nodes
     [UseWithGraph(typeof(PrimitiveTaskGraph), typeof(ActorGroupScriptGraph), typeof(HTNDomainGraph))]
     public class AssetRefToUntypedNode : Node, IUntypedConversionNode
     {
-        public string Tooltip { get; set; }
-        public string Title { get; set; }
-        public string Subtitle { get; set; }
-        public Color DefaultColor { get; set; }
-        
         public const string inVariable = "var";
 
         protected override void OnDefinePorts(IPortDefinitionContext context)

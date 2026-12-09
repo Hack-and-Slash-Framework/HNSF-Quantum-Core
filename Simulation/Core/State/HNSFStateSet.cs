@@ -52,7 +52,7 @@ namespace HnSF.core.state
             return state != default;
         }
         
-        public override void Loaded(IResourceManager resourceManager, Native.Allocator allocator)
+        public override void Loaded(IResourceManager resourceManager)
         {
             statesByTag.Clear();
             

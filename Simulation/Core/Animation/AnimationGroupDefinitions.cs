@@ -68,9 +68,9 @@ namespace Quantum
         }
 #endif
 
-        public override void Loaded(IResourceManager resourceManager, Native.Allocator allocator)
+        public override void Loaded(IResourceManager resourceManager)
         {
-            base.Loaded(resourceManager, allocator);
+            base.Loaded(resourceManager);
             tagToAnimation = null;
         }
 

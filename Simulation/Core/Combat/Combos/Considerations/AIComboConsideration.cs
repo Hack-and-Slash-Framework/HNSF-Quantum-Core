@@ -9,7 +9,7 @@ namespace HnSF.core.GroupControl.Combo.Considerations
     [System.Serializable]
     public class AIComboConsideration
     {
-        public FP Calculate(Frame frame, EntityRef aiEntity, ref BattleScriptContext context, ref ComboDecisionContext comboContext)
+        public virtual FP Calculate(Frame frame, EntityRef aiEntity, ref BattleScriptContext context, ref ComboDecisionContext comboContext)
         {
             return 1;
         }

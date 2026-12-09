@@ -29,9 +29,12 @@ namespace HnSF.core.GroupControl.Combo
             for (int i = 0; i < scriptList.Length; i++)
             {
                 var comboAssetRef =  scriptList[i];
-                
-                if(!frame.TryFindAsset(comboAssetRef, out var comboScript))
+
+                if (!frame.TryFindAsset(comboAssetRef, out var comboScript))
+                {
+                    Log.Error($"Could not find {comboAssetRef}");
                     continue;
+                }
                 
                 cdc.currentlyEvaluating = comboScript;
                 cdc.comboIndex = (byte)i;
@@ -90,7 +93,7 @@ namespace HnSF.core.GroupControl.Combo
             if (candidates.Count == 1)
                 return (candidates[0].scriptIndex, consideration);
             
-            FP roll = frame.RNG->Next(0, totalWeight);
+            FP roll = frame.RNG->NextInclusive(0, totalWeight);
 
             FP accumulatedWeight = 0;
 

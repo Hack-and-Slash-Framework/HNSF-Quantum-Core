@@ -7,13 +7,12 @@
         "Unity.TextMeshPro",
         "Unity.Netcode.Runtime",
         "Quantum.Simulation",
-        "Photon.Realtime",
         "HnSF.CoreExample",
         "Unity.Collections",
         "Unity.Networking.Transport",
         "LocalMultiplayerInputManagement",
-        "LocalMultiplayerInputManagement.InputSystem",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Quantum.Realtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -21,9 +21,9 @@ namespace HnSF.core.AI.HTN.Tasks
         [NonSerialized] public bool remade = false;
         [NonSerialized] private IResourceManager cachedResourceManager = null;
         
-        public override void Loaded(IResourceManager resourceManager, Native.Allocator allocator)
+        public override void Loaded(IResourceManager resourceManager)
         {
-            base.Loaded(resourceManager, allocator);
+            base.Loaded(resourceManager);
             cachedResourceManager = resourceManager;
             BuildRuntimeNodes(resourceManager);
         }

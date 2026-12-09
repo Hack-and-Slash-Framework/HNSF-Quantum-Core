@@ -31,9 +31,9 @@ namespace Quantum
         [DrawIf(nameof(brokenByDamage), true)]
         public int damageToBreakArmor;
 
-        public override void Loaded(IResourceManager resourceManager, Native.Allocator allocator)
+        public override void Loaded(IResourceManager resourceManager)
         {
-            base.Loaded(resourceManager, allocator);
+            base.Loaded(resourceManager);
             foreach (var t in invincibleAgainstAttributes) invincibleAgainstAttributesHashSet.Add(t);
             foreach(var t in canBeBrokenBy) armorCanBeBrokenByHashSet.Add(t);
         }

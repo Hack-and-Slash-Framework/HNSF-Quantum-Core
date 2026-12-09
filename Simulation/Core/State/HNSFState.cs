@@ -70,6 +70,43 @@ namespace HnSF.core.state
         [NonSerialized] public AssetRef<Tag> realSharedStateTag;
         [NonSerialized] public Dictionary<StateActionGroupTyping, StateActionGrouping> allActionGroupings = new Dictionary<StateActionGroupTyping, StateActionGrouping>();
 
+        #if UNITY_EDITOR
+        public void CheckForErrors()
+        {
+            if (data == null)
+                return;
+
+            for (int i = 0; i < data.Length; i++)
+            {
+                if (data[i] == null)
+                {
+                    Debug.Log($"{name}({displayName}): Index {i} is null.", this);
+                    continue;
+                }
+
+                CheckForErrorsRecursive(data[i], $"{i}");
+            }
+        }
+
+        private void CheckForErrorsRecursive(HNSFStateAction hnsfStateAction, string history)
+        {
+            if (hnsfStateAction.children == null)
+                return;
+
+            for (var index = 0; index < hnsfStateAction.children.Length; index++)
+            {
+                var child = hnsfStateAction.children[index];
+                if (child == null)
+                {
+                    Debug.Log($"{name}({displayName}): {history}: {index} is null.", this);
+                    continue;
+                }
+
+                CheckForErrorsRecursive(child, history + $",{index}");
+            }
+        }
+        #endif
+
         public void RebuildGroups()
         {
             actionGroupings.Clear();
