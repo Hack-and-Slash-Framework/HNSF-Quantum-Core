@@ -36,7 +36,8 @@ namespace HnSF.core.GroupControl.Combo
         public FP idealValidRange;
         public int maxFramesToGetIntoProperRange;
 
-        public virtual bool CanSelectAsPotentialCombo(Frame frame, EntityRef aiEntityRef, ref BattleScriptContext context, ref ComboDecisionContext comboContext)
+        public virtual bool CanSelectAsPotentialCombo(Frame frame, EntityRef aiEntityRef, ref BattleScriptContext context, ref ComboDecisionContext comboContext,
+            Func<Frame, EntityRef, EntityRef, FP> SqrDistanceFunction)
         {
             if (!IsOffCooldown(frame, aiEntityRef, ref context, ref comboContext))
                 return false;
@@ -55,10 +56,7 @@ namespace HnSF.core.GroupControl.Combo
                 || !frame.Exists(targeting->target))
                 return false;
             
-            var selfTransform = frame.Unsafe.GetPointer<Transform3D>(actorEntityRef);
-            var targetTransform = frame.Unsafe.GetPointer<Transform3D>(targeting->target);
-
-            var distSqr = FPVector3.DistanceSquared(selfTransform->Position, targetTransform->Position);
+            var distSqr = SqrDistanceFunction.Invoke(frame, actorEntityRef, targeting->target);
 
             if (distSqr < (minConsiderationDistance * minConsiderationDistance))
                 return false;
@@ -67,7 +65,8 @@ namespace HnSF.core.GroupControl.Combo
             return true;
         }
 
-        public virtual bool CanExecuteNow(Frame frame, EntityRef aiEntityRef, ref BattleScriptContext context, ref ComboDecisionContext comboContext)
+        public virtual bool CanExecuteNow(Frame frame, EntityRef aiEntityRef, ref BattleScriptContext context, ref ComboDecisionContext comboContext,
+            Func<Frame, EntityRef, EntityRef, FP> SqrDistanceFunction)
         {
             if (!frame.Unsafe.TryGetPointer<TaggedEntityMapping>(aiEntityRef, out var taggedEntityMapping))
                 return false;
@@ -79,11 +78,8 @@ namespace HnSF.core.GroupControl.Combo
             if (!frame.Unsafe.TryGetPointer<EntityTargeting>(actorEntityRef, out var targeting)
                 || !frame.Exists(targeting->target))
                 return false;
-
-            var selfTransform = frame.Unsafe.GetPointer<Transform3D>(actorEntityRef);
-            var targetTransform = frame.Unsafe.GetPointer<Transform3D>(targeting->target);
-
-            var distSqr = FPVector3.DistanceSquared(selfTransform->Position, targetTransform->Position);
+            
+            var distSqr = SqrDistanceFunction.Invoke(frame, actorEntityRef, targeting->target);
 
             if (distSqr < (minExecuteRange * minExecuteRange))
                 return false;

@@ -13,7 +13,8 @@ namespace HnSF.core.GroupControl.Combo
         private static List<ComboCandidate> consideredComboCandidates = new();
         
         public static (int, bool) SelectCombo(Frame frame, EntityRef agentEntityRef, ref BattleScriptContext context, 
-            AssetRef<ComboBattleScript>[] scriptList, Func<Frame, FP, List<ComboCandidate>, bool, (int, bool)> SelectorAction)
+            AssetRef<ComboBattleScript>[] scriptList, Func<Frame, FP, List<ComboCandidate>, bool, (int, bool)> SelectorAction,
+            Func<Frame, EntityRef, EntityRef, FP> SqrDistanceFunction)
         {
             comboCandidates.Clear();
             
@@ -39,7 +40,7 @@ namespace HnSF.core.GroupControl.Combo
                 cdc.currentlyEvaluating = comboScript;
                 cdc.comboIndex = (byte)i;
                 
-                if(!comboScript.CanSelectAsPotentialCombo(frame, agentEntityRef, ref context, ref cdc))
+                if(!comboScript.CanSelectAsPotentialCombo(frame, agentEntityRef, ref context, ref cdc, SqrDistanceFunction))
                     continue;
 
                 var weight = comboScript.CalculateWeight(frame, agentEntityRef, ref context, ref cdc);
@@ -49,7 +50,7 @@ namespace HnSF.core.GroupControl.Combo
 
                 var cIndex = i;
                 
-                if (comboScript.CanExecuteNow(frame, agentEntityRef, ref context, ref cdc))
+                if (comboScript.CanExecuteNow(frame, agentEntityRef, ref context, ref cdc, SqrDistanceFunction))
                 {
                     readyTotalWeight += weight;
                     
