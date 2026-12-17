@@ -1,3 +1,10 @@
+## [4.1.2](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.1...v4.1.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* Func parameter for sqr distance function ([c3f7fa4](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/commit/c3f7fa479c19da3da1b80dc31c085f6fcf53de9b))
+
 ## [4.1.1](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.0...v4.1.1) (2026-12-09)
 
 
