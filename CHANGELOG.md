@@ -1,3 +1,10 @@
+# [4.2.0](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.2...v4.2.0) (2026-12-21)
+
+
+### Features
+
+* Tag for StateSet ([9ff8cca](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/commit/9ff8ccae4c7ee5b3e71451b707910a161eb1c4d9))
+
 ## [4.1.2](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.1...v4.1.2) (2026-12-17)
 
 
