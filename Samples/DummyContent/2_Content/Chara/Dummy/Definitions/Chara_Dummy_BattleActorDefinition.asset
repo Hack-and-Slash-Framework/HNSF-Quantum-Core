@@ -19,7 +19,10 @@ MonoBehaviour:
   CharacterPrototype:
     Id:
       Value: 1451456295885345293
-  parameters:
+  config:
+    Id:
+      Value: 0
+  actorParameters:
     Id:
       Value: 0
   overridedView:
@@ -31,11 +34,10 @@ MonoBehaviour:
   statesets:
   - Id:
       Value: 323154442024792637
+  - Id:
+      Value: 347692603726705320
   fighterDefinition: {fileID: 11400000, guid: caa6935e9ea0c024589042591ae16dfa, type: 2}
   cutsceneGroupingPrefab: {fileID: 0}
   introScripts: []
+  comboListings: []
   aiDefinitions: []
-  customSystems:
-    Id:
-      Value: 0
-  externalSystems: []

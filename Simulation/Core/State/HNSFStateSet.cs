@@ -20,6 +20,8 @@ namespace HnSF.core.state
         // Moveset : State Tag : State
         [NonSerialized] public Dictionary<AssetRef<Tag>, Dictionary<AssetRef<Tag>, AssetRef<HNSFState>>> statesByTag =
             new Dictionary<AssetRef<Tag>, Dictionary<AssetRef<Tag>, AssetRef<HNSFState>>>();
+
+        public AssetRef<Tag> tag;
         
         public AssetRef<HNSFSpecialSet>[] specials;
 

@@ -20,6 +20,9 @@ MonoBehaviour:
   states:
   - Id:
       Value: 361292334572208376
+  tag:
+    Id:
+      Value: 0
   specials: []
   defaultSpecials: []
   template:
