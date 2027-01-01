@@ -1,3 +1,10 @@
+# [4.3.0](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.2.0...v4.3.0) (2027-01-01)
+
+
+### Features
+
+* AIThreat tracking & defensive actions ([de572c9](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/commit/de572c928b7de98c30f2da882c230afdabecb67f))
+
 # [4.2.0](https://github.com/Hack-and-Slash-Framework/HNSF-Quantum-Core/compare/v4.1.2...v4.2.0) (2026-12-21)
 
 
