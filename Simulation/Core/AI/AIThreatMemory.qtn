@@ -1,0 +1,12 @@
+struct AIThreatMemory{
+    AttackInstance attackInstance;
+    bool reacted;
+    bool willReact;
+    int reactAtFrame;
+    int threatWillExistAtFrame;
+    int lastSeenFrame;
+    int expireAtFrame;
+    
+    entity_ref attackingActor;
+    asset_ref damageSourceInfoRef;
+}

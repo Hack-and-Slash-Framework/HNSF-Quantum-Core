@@ -34,6 +34,12 @@ namespace HnSF.core.AI.HTN.Nodes
         
         protected override void OnDefinePorts(Node.IPortDefinitionContext context)
         {
+            context.AddInputPort(IN_PORT_DEFAULT_NAME)
+                .WithDisplayName("In")
+                .WithConnectorUI(PortConnectorUI.Arrowhead)
+                .AsVertical()
+                .Build();
+            
             context.AddOutputPort(EXECUTION_PORT_DEFAULT_NAME)
                 .WithDisplayName("Operators")
                 .WithConnectorUI(PortConnectorUI.Arrowhead)

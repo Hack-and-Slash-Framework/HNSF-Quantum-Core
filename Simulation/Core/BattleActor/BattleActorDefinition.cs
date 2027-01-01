@@ -28,9 +28,11 @@ namespace Quantum
         
         public AssetRef<BattleActorGroupControlScript>[] introScripts = Array.Empty<AssetRef<BattleActorGroupControlScript>>();
         public AssetRef<ComboScriptListing>[] comboListings = Array.Empty<AssetRef<ComboScriptListing>>();
+        public AssetRef<DefenseScriptListing>[] defenseListings = Array.Empty<AssetRef<DefenseScriptListing>>();
         public AssetRef<BattleActorAIDefinition>[] aiDefinitions = Array.Empty<AssetRef<BattleActorAIDefinition>>();
 
         [NonSerialized] public Dictionary<AssetRef<Tag>, ComboScriptListing> ComboListingByTag = new Dictionary<AssetRef<Tag>, ComboScriptListing>();
+        [NonSerialized] public Dictionary<AssetRef<Tag>, DefenseScriptListing> DefenseListingByTag = new Dictionary<AssetRef<Tag>, DefenseScriptListing>();
         [NonSerialized] public Dictionary<AssetRef<Tag>, BattleActorAIDefinition> aiDefinitionByTag = new Dictionary<AssetRef<Tag>, BattleActorAIDefinition>();
         
         public override void Loaded(IResourceManager resourceManager)
@@ -48,6 +50,17 @@ namespace Quantum
                        || comboListing.tag == default)
                         continue;
                     ComboListingByTag.Add(comboListing.tag, comboListing);
+                }
+            }
+            
+            if (defenseListings != null)
+            {
+                foreach (var defenseScriptListing in defenseListings)
+                {
+                    if(!resourceManager.TryGetAsset(defenseScriptListing, out var defenseListing)
+                       || defenseListing.tag == default)
+                        continue;
+                    DefenseListingByTag.Add(defenseListing.tag, defenseListing);
                 }
             }
 

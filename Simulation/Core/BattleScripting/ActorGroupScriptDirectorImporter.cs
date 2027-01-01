@@ -41,6 +41,14 @@ namespace HnSF.core.GroupControl.Nodes
 
                 BuildForTarget(startNode, gcScript);
             }
+            
+            var graphMarker = new TextAsset(string.Empty)
+            {
+                name = System.IO.Path.GetFileNameWithoutExtension(ctx.assetPath)
+            };
+
+            ctx.AddObjectToAsset("groupscriptgraph", graphMarker);
+            ctx.SetMainObject(graphMarker);
         }
 
         private void BuildForTarget(StartNode startNode, BattleActorGroupControlScript gcScript)

@@ -1,0 +1,3 @@
+component WithAttackInstanceId{
+    AttackInstance id;
+}

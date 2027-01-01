@@ -43,6 +43,14 @@ namespace HnSF.core.AI.HTN
 
                 BuildForTarget(startNode, domainAssetObject);
             }
+            
+            var graphMarker = new TextAsset(string.Empty)
+            {
+                name = System.IO.Path.GetFileNameWithoutExtension(ctx.assetPath)
+            };
+
+            ctx.AddObjectToAsset("graph", graphMarker);
+            ctx.SetMainObject(graphMarker);
         }
         
         private void BuildForTarget(StartNode startNode, DomainAssetObject gcScript)

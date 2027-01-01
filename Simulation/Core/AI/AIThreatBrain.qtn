@@ -1,0 +1,18 @@
+enum ExecutingDefenseStatus{
+    None,
+    Queued,
+    Executing
+}
+
+component AIThreatBrain{
+    [AllocateOnComponentAdded, FreeOnComponentRemoved]
+    list<AIThreatMemory> history;
+    
+    ExecutingDefenseStatus defendingStatus;
+    AIThreatMemory actingOnThreat;
+    asset_ref<HnSF.core.GroupControl.Defense.DefenseBattleScript> combatActionAssetRef;
+    
+    int comboIndex;
+    entity_ref scriptEntityRef;
+    int expirationFrame;
+}

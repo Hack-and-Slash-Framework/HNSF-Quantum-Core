@@ -47,6 +47,14 @@ namespace HnSF.core.AI.HTN
 
                 BuildForTarget(startNode, gcScript);
             }
+            
+            var graphMarker = new TextAsset(string.Empty)
+            {
+                name = System.IO.Path.GetFileNameWithoutExtension(ctx.assetPath)
+            };
+
+            ctx.AddObjectToAsset("ptgraph", graphMarker);
+            ctx.SetMainObject(graphMarker);
         }
 
         public static PrimitiveTask ConvertFromAsset(Object asset)

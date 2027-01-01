@@ -5,4 +5,5 @@ component AIComboMemory{
     [AllocateOnComponentAdded, FreeOnComponentRemoved]
     list<byte> history;
     int nextAttackDecisionFrame;
+    
 }

@@ -29,7 +29,7 @@ namespace HnSF.core.GroupControl.Combo
             
             for (int i = 0; i < scriptList.Length; i++)
             {
-                var comboAssetRef =  scriptList[i];
+                var comboAssetRef = scriptList[i];
 
                 if (!frame.TryFindAsset(comboAssetRef, out var comboScript))
                 {

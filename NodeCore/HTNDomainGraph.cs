@@ -6,7 +6,8 @@ using Unity.GraphToolkit.Editor;
 
 namespace HnSF.core.AI.HTN
 {
-    [Graph(AssetExtension, GraphOptions.Default)]
+    [Graph(AssetExtension, GraphOptions.SupportsSubgraphs)]
+    [Subgraph(typeof(HTNDomainGraph))]
     [Serializable]
     public class HTNDomainGraph : Graph
     {

@@ -7,6 +7,7 @@ using Unity.GraphToolkit.Editor;
 namespace HnSF.core.AI.HTN
 {
     [Graph(AssetExtension)]
+    [Subgraph(typeof(HTNDomainGraph))]
     [Serializable]
     public class PrimitiveTaskGraph : Graph
     {
